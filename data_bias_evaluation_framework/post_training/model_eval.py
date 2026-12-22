@@ -64,7 +64,7 @@ def summarize_experiment(experiment_main_folder,cudaID,model_state_name='model.p
         model = models_classification.model_classification(param_dict['model_name'])
         model.cuda(cudaID)
         model.load_state_dict(torch.load(
-            os.path.join(experiment_folder,model_state_name)
+            os.path.join(experiment_folder,model_state_name), weights_only=True
         ))
         train_tf,test_tf=data_aug.derive_transform(model.size,model.mean,model.std,
                                                 scale=param_dict['scale'],

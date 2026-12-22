@@ -1,0 +1,20 @@
+[project]
+name = "otoscope-bias-eval"
+version = "0.1.0"
+requires-python = ">=3.11.5,<3.12"
+dependencies = [
+    "fsspec>=2026.6.0",
+    "ipykernel==7.4.0",
+    "jupyterlab==4.7.0",
+    "matplotlib==3.11.2",
+    "numpy==1.26.4",
+    "opencv-python==4.9.0.80",
+    "pandas==2.1.4",
+    "pillow==13.0.0",
+    "scikit-learn==1.9.1",
+    "scipy==1.11.4",
+    "seaborn==0.13.2",
+    "soupsieve>=4.0.0",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+]

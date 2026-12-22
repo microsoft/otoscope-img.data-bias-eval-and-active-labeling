@@ -100,18 +100,32 @@ DATA_MAIN_DIR
 ```
 
 # Environment Setup
-Our python environment is summarized in `requirements.txt`. Note that CUDA version = 11.0 for our system, you might want to adjust the file to match your CUDA version. 
+The portable environment uses Python 3.11.5 or later in the 3.11 series and
+the dependencies in `uv.lock`.
+Install [uv](https://docs.astral.sh/uv/), then run `uv sync --locked` from the
+repository root. Run Python commands with `uv run`. Start Jupyter with
+`uv run jupyter lab` and select the Python 3 kernel from this environment;
+the notebooks may retain a kernel name from the original environment.
+`requirements.txt` is generated from the lock.
+
+This environment updates PyTorch and torchvision and removes unused packages
+from the original snapshot, including PyTorch Lightning, aiohttp, and pyarrow.
+The original snapshot remains in Git history. These dependency changes may
+change numerical results, and are not a guarantee of paper reproducibility.
+The CPU environment has been checked with synthetic data and one saved ViT
+checkpoint; GPU/CUDA setup and training on the original datasets must be
+validated separately. Only load checkpoints from sources you trust.
 # Quantitative Data Bias Assessment
 ## Counterfactual Experiment I
 To repropduce the Counterfactual Experiment I's results on the three public datasets, run the following commands to train a model on the Eclipsed Dataset. 
 ```bash
 cd data_bias_evaluation_framework/train_model
-python run_binary_classification_gen.py --model_name 'vit_b_16_384' --num_epoch 100 --eclipse --eclipse_extent 1.0  --cudaID 0  --elastic_tf  --lr 0.01
+uv run python run_binary_classification_gen.py --model_name 'vit_b_16_384' --num_epoch 100 --eclipse --eclipse_extent 1.0  --cudaID 0  --elastic_tf  --lr 0.01
 ```
 Run the following commands to train a model on the original dataset (Eclipsed Extent = 0). 
 ```bash
 cd data_bias_evaluation_framework/train_model
-python run_binary_classification_gen.py --model_name 'vit_b_16_384' --num_epoch 100 --cudaID 0  --elastic_tf  --lr 0.01
+uv run python run_binary_classification_gen.py --model_name 'vit_b_16_384' --num_epoch 100 --cudaID 0  --elastic_tf  --lr 0.01
 ```
 Run the notebook `data_bias_evaluation_framework/post_training/summarize_result.ipynb` to reproduce the visualization. 
 ## Counterfactual Experiment II
@@ -124,6 +138,6 @@ Run the notebook `data_bias_evaluation_framework/post_training/qualitative_datab
 Note that the feature embeddings were extracted from models stored in `data_bias_evaluation_framework/experiment/vit_b_16_384_False_0.0_False_32_1234_100_True_False_0.05_0.01_0_0.9`. To train your own models, run the following commands 
 ```bash
 cd data_bias_evaluation_framework/train_model
-python run_binary_classification_cv.py  --model_name 'vit_b_16_384' --num_epoch 100  --cudaID 0  --elastic_tf --lr 0.01
+uv run python run_binary_classification_cv.py  --model_name 'vit_b_16_384' --num_epoch 100  --cudaID 0  --elastic_tf --lr 0.01
 ```
 
